@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader, Poppins } from "next/font/google";
 import { themeScript } from "@/lib/theme";
 import { AuthProvider } from "@/lib/auth";
 import { PwaRuntime } from "@/components/pwa";
@@ -16,6 +16,13 @@ const brandFont = Poppins({
   variable: "--font-brand",
   weight: "700",
   subsets: ["latin"],
+});
+
+// Headlines on the public website: a book face, like the school's printed registers
+const displayFont = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const geistMono = Geist_Mono({
@@ -48,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${brandFont.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${brandFont.variable} ${displayFont.variable} h-full antialiased`}
       // The theme script sets data-theme on <html> before React hydrates
       suppressHydrationWarning
     >
