@@ -60,8 +60,8 @@ export function PricingSection({ trialDays, compare = false }: { trialDays: numb
           />
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
-            <Skeleton className="h-[34rem] rounded-[28px]" />
-            <Skeleton className="h-[34rem] rounded-[28px]" />
+            <Skeleton className="h-[34rem] rounded-2xl" />
+            <Skeleton className="h-[34rem] rounded-2xl" />
           </div>
         )}
       </div>

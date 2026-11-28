@@ -9,7 +9,6 @@ import { FEATURE_LABEL, type Feature } from "@/lib/platform";
 
 const CHECK = "M5 12l5 5L20 7";
 const CROSS = "M6 6l12 12M18 6L6 18";
-const SPARK = "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z";
 
 /** The best yearly saving among the plans, as a percentage ("Save 17%"). */
 export function bestSavingPercent(plans: OfferedPlan[]) {
@@ -27,7 +26,7 @@ export function CycleSwitch({ cycle, onChange, plans }: { cycle: Cycle; onChange
           role="radio"
           aria-checked={cycle === c}
           onClick={() => onChange(c)}
-          className={cx("flex items-center gap-2 rounded-full px-4 py-1.5 font-medium transition-all", cycle === c ? "bg-surface text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-muted hover:text-foreground")}
+          className={cx("flex items-center gap-2 rounded-full px-4 py-1.5 font-medium transition-colors", cycle === c ? "bg-surface text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-muted hover:text-foreground")}
         >
           {c === "monthly" ? "Monthly" : "Yearly"}
           {c === "yearly" && percent > 0 && <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">Save {percent}%</span>}
@@ -51,8 +50,8 @@ export function PlanCards({ plans, cycle, currentPlanId, action }: { plans: Offe
           <div
             key={p.id}
             className={cx(
-              "relative flex flex-col rounded-[28px] border bg-surface p-7",
-              p.popular ? "border-accent shadow-[0_24px_60px_-28px_color-mix(in_oklab,var(--accent)_55%,transparent)] ring-1 ring-accent" : "border-border"
+              "relative flex flex-col rounded-2xl border bg-surface p-7",
+              p.popular ? "border-accent ring-1 ring-accent" : "border-border"
             )}
           >
             {p.popular && <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">Most popular</span>}
@@ -62,7 +61,7 @@ export function PlanCards({ plans, cycle, currentPlanId, action }: { plans: Offe
             </div>
             {p.description && <p className="mt-1.5 text-sm text-pretty text-muted">{p.description}</p>}
             <p className="mt-6 flex items-baseline gap-1.5">
-              <span className="text-4xl font-semibold tracking-[-0.04em] tabular-nums">{formatMoney(perMonth)}</span>
+              <span className="text-4xl font-medium tracking-[-0.02em] tabular-nums">{formatMoney(perMonth)}</span>
               <span className="text-sm text-muted">/ month</span>
             </p>
             <p className="mt-1 h-5 text-sm text-muted">
@@ -85,7 +84,7 @@ export function PlanCards({ plans, cycle, currentPlanId, action }: { plans: Offe
               <ul className="mt-7 space-y-2.5">
                 {p.highlights.map((h) => (
                   <li key={h} className="flex gap-2.5 text-sm font-medium">
-                    <Icon d={SPARK} className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <Icon d={CHECK} className="mt-0.5 size-4 shrink-0 text-accent" />
                     {h}
                   </li>
                 ))}
@@ -130,7 +129,7 @@ export function PlanComparison({ plans }: { plans: OfferedPlan[] }) {
     ...(Object.keys(FEATURE_LABEL) as Feature[]).map((f) => ({ label: FEATURE_LABEL[f], cell: (p: OfferedPlan) => (p.features[f] ? yes : no) })),
   ];
   return (
-    <div className="overflow-x-auto rounded-[28px] border border-border bg-surface">
+    <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
       <table className="w-full min-w-[520px] text-sm">
         <thead>
           <tr className="border-b border-border">

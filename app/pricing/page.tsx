@@ -41,12 +41,12 @@ export default function PricingPage() {
       <main className="flex-1 overflow-x-clip">
         <section className="relative px-4 pb-28 pt-20 sm:px-6 sm:pt-28">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-green">Pricing</p>
-            <h1 className="mt-5 text-5xl font-semibold tracking-[-0.05em] text-balance sm:text-7xl sm:leading-[1.02]">
-              Simple pricing. <span className="text-glow">Every school.</span>
+            <p className="text-sm font-medium text-faint">Pricing</p>
+            <h1 className="mt-3 font-display text-[40px] leading-[1.06] tracking-[-0.015em] text-balance sm:text-[56px] sm:leading-[1.04] sm:tracking-[-0.02em]">
+              One price per school, whatever your size
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-pretty text-muted sm:text-xl">
-              One price per school, whatever your size. Start free for {TRIAL_DAYS} days, then pay monthly or yearly with UPI, card or netbanking.
+              Start free for {TRIAL_DAYS} days, then pay monthly or yearly with UPI, card or netbanking.
             </p>
           </div>
           <div className="mt-14">
@@ -55,8 +55,8 @@ export default function PricingPage() {
         </section>
 
         <section className="mx-auto max-w-3xl px-4 pb-28 sm:px-6">
-          <h2 className="text-center text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Questions about paying</h2>
-          <div className="mt-10 divide-y divide-foreground/[0.07] rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.035]">
+          <h2 className="text-center font-display text-[32px] leading-[1.1] tracking-[-0.01em] sm:text-[40px]">Questions about paying</h2>
+          <div className="mt-10 divide-y divide-foreground/[0.07] rounded-2xl border border-border bg-surface">
             {BILLING_FAQ.map((f) => (
               <details key={f.q} className="group px-6 py-5 sm:px-7">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
@@ -73,15 +73,15 @@ export default function PricingPage() {
 
         <section className="border-t border-foreground/[0.06]">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-24 text-center sm:px-6">
-            <h2 className="max-w-3xl text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-5xl">
-              Try it free for {TRIAL_DAYS} days. <span className="text-glow">No card needed.</span>
+            <h2 className="max-w-3xl font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px]">
+              Try it free for {TRIAL_DAYS} days, no card needed
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-7 text-base font-semibold text-background transition-[background-color,transform] hover:bg-foreground/85 active:scale-[0.97]">
+              <Link href="/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-[background-color,transform] hover:bg-foreground/85 active:scale-[0.97]">
                 Start your free trial
                 <Icon d="M5 12h14M13 6l6 6-6 6" />
               </Link>
-              <Link href="/login" className="inline-flex h-12 items-center justify-center rounded-full border border-foreground/15 px-7 text-base font-medium transition-[background-color,transform] hover:bg-foreground/[0.06] active:scale-[0.97]">
+              <Link href="/login" className="inline-flex h-12 items-center justify-center rounded-full border border-foreground/15 px-6 text-[15px] font-medium transition-[background-color,transform] hover:bg-foreground/[0.06] active:scale-[0.97]">
                 Log in
               </Link>
             </div>

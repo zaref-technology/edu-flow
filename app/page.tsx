@@ -31,11 +31,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
 };
 
-// The glow used across the page (the same colours as the Zia section)
-const GLOW = "conic-gradient(from 180deg at 50% 50%, #5b9dff, #3ddc97, #fbbf24, #f472b6, #5b9dff)";
-const GRADIENT_TEXT = "text-glow";
-const CTA = "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-7 text-base font-semibold text-background transition-[background-color,transform] hover:bg-foreground/85 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
-const CTA_GHOST = "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/15 px-7 text-base font-medium text-foreground transition-[background-color,transform] hover:bg-foreground/[0.06] active:scale-[0.97]";
+// Quiet chrome: one dark button, one outlined one, the blue ink kept for the stamp and the selection
+const CTA =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/85 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const CTA_GHOST =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/15 px-6 text-[15px] font-medium text-foreground transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.05] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const H2 = "font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-[44px] sm:leading-[1.08] sm:tracking-[-0.015em]";
+const ARROW = "M5 12h14M13 6l6 6-6 6";
+const CHECK = "M5 12.5l4.5 4.5L19 7.5";
+const WHATSAPP = "M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1L4 20z";
 
 // ---------------------------------------------------------------------------
 // Content (every feature listed here exists in the product)
@@ -162,23 +166,19 @@ const JSON_LD = {
 // ---------------------------------------------------------------------------
 
 function Check({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" className={cx("size-4 shrink-0", className)} fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden>
-      <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <Icon d={CHECK} strokeWidth={1.75} className={cx("mt-1 size-4", className)} />;
 }
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-green">{children}</p>;
+  return <p className="text-sm font-medium text-faint">{children}</p>;
 }
 
 function SectionTitle({ eyebrow, title, body, center }: { eyebrow: string; title: string; body?: string; center?: boolean }) {
   return (
-    <div className={cx("ai-reveal max-w-3xl", center && "mx-auto text-center")}>
+    <div className={cx("max-w-2xl", center && "mx-auto text-center")}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-[3.25rem] sm:leading-[1.05]">{title}</h2>
-      {body && <p className="mt-5 text-lg leading-8 text-pretty text-muted sm:text-xl">{body}</p>}
+      <h2 className={cx(H2, "mt-3")}>{title}</h2>
+      {body && <p className="mt-4 text-lg leading-[30px] text-pretty text-muted">{body}</p>}
     </div>
   );
 }
@@ -186,14 +186,52 @@ function SectionTitle({ eyebrow, title, body, center }: { eyebrow: string; title
 /** A framed piece of product UI, used as illustration. */
 function Frame({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx("overflow-hidden rounded-[24px] border border-foreground/[0.09] bg-surface shadow-[0_40px_100px_-40px_rgba(10,95,230,0.45)]", className)}>
-      <div className="flex items-center gap-1.5 border-b border-foreground/[0.06] bg-foreground/[0.02] px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-border" />
-        <span className="size-2.5 rounded-full bg-border" />
-        <span className="size-2.5 rounded-full bg-border" />
+    <div className={cx("overflow-hidden rounded-[20px] border border-border bg-surface", className)}>
+      <div className="flex h-9 items-center gap-1.5 border-b border-border px-4">
+        <span className="size-2.5 rounded-full bg-foreground/10" />
+        <span className="size-2.5 rounded-full bg-foreground/10" />
+        <span className="size-2.5 rounded-full bg-foreground/10" />
       </div>
       {children}
     </div>
+  );
+}
+
+/** WhatsApp's double tick. */
+function Ticks() {
+  return <Icon d="M2 13l4 4 9-10M10 17l9-10" strokeWidth={1.75} className="size-3.5" />;
+}
+
+/** The school's rubber stamp in blue ink, pressed on every receipt (the signature of this page). */
+function Stamp({ id, date, className }: { id: string; date: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" className={cx("pointer-events-none text-[#0a5fe6]", className)} aria-hidden>
+      <defs>
+        <path id={id} d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
+      </defs>
+      <g fill="none" stroke="currentColor">
+        <circle cx="60" cy="60" r="56" strokeWidth="2.5" />
+        <circle cx="60" cy="60" r="38" strokeWidth="1.25" />
+      </g>
+      <text fill="currentColor" fontSize="9" fontWeight="600" letterSpacing="1.6" fontFamily="var(--font-geist-sans), sans-serif">
+        <textPath href={`#${id}`}>SUNRISE PUBLIC SCHOOL · ACCOUNTS</textPath>
+      </text>
+      <text x="60" y="61" textAnchor="middle" fill="currentColor" fontSize="17" fontWeight="500" fontFamily="var(--font-newsreader), serif">
+        Received
+      </text>
+      <text x="60" y="76" textAnchor="middle" fill="currentColor" fontSize="8.5" fontFamily="var(--font-geist-mono), monospace">
+        {date}
+      </text>
+    </svg>
+  );
+}
+
+/** A handwritten signature over the line. */
+function Signature() {
+  return (
+    <svg viewBox="0 0 96 28" className="h-7 w-24 text-[#24305e]" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden>
+      <path d="M3 20c6-14 10-14 9-4s4 8 9-2 6-9 7 0 5 7 10-3c2-4 5-5 6 0s3 6 8 1c3-3 6-2 8 0s8 1 13-3 9-3 12-2" />
+    </svg>
   );
 }
 
@@ -201,56 +239,76 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 // Illustrations (built from the same styles as the real app)
 // ---------------------------------------------------------------------------
 
-function HeroMockup() {
-  const bars = [38, 52, 30, 64, 46, 72, 40, 58, 84, 50, 66, 92];
+/** The hero: a fee receipt from the receipt book, and the WhatsApp message that went to the parents with it. */
+function HeroReceipt() {
+  const lines = [
+    ["Q3 (Oct–Dec) · Tuition", "₹12,000"],
+    ["Q3 (Oct–Dec) · Transport", "₹2,000"],
+  ];
   return (
-    <div aria-hidden>
-      <Frame>
-        <div className="space-y-4 p-4 sm:p-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs text-muted">Fees · This month</p>
-              <p className="text-2xl font-semibold tracking-tight text-success tabular-nums">₹4,69,250</p>
+    <div aria-hidden className="relative">
+      <div className="relative mx-auto max-w-[420px] -rotate-[1.5deg] lg:ml-auto lg:mr-4">
+        {/* The paper's shadow sits on its own layer, since the torn edge below is cut with a mask */}
+        <div className="absolute inset-x-0 bottom-0 top-2 rounded-md shadow-[0_20px_40px_-12px_rgb(0_0_0/0.22),0_2px_6px_rgb(0_0_0/0.06)]" />
+        {/* Torn from the book: a perforated top edge */}
+        <div className="relative rounded-b-md bg-[#fffdf8] px-6 pb-6 pt-8 text-[13px] leading-5 text-[#1f1b16] [mask-image:radial-gradient(circle_at_7px_0,transparent_4px,black_4.5px)] [mask-repeat:repeat-x] [mask-size:14px_100%] sm:px-8">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="grid size-9 place-items-center rounded-md bg-[#7a1f2b] font-display text-[15px] text-white">SP</span>
+              <div>
+                <p className="text-[15px] font-semibold">Sunrise Public School</p>
+                <p className="text-xs text-[#7b7266]">Fee receipt</p>
+              </div>
             </div>
-            <span className="rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">36 receipts</span>
+            <div className="text-right font-mono text-xs text-[#5e554a]">
+              <p className="text-[13px] font-medium text-[#1f1b16]">R00041</p>
+              <p>12 Nov 2026</p>
+            </div>
           </div>
-          <div className="flex h-24 items-end gap-[3px]">
-            {bars.map((h, i) => (
-              <span key={i} className="flex-1 rounded-t-[4px] bg-accent" style={{ height: `${h}%`, opacity: i === bars.length - 1 ? 1 : 0.85 }} />
+          <dl className="mt-5 grid grid-cols-[72px_1fr] gap-y-1 border-t border-[#1f1b16]/15 pt-4">
+            <dt className="text-[#7b7266]">Student</dt>
+            <dd>Navya Kulkarni</dd>
+            <dt className="text-[#7b7266]">Class</dt>
+            <dd>5-A · Adm 1042</dd>
+          </dl>
+          <ul className="mt-4 space-y-1.5 border-t border-[#1f1b16]/15 pt-4">
+            {lines.map(([item, amount]) => (
+              <li key={item} className="flex justify-between gap-4">
+                <span>{item}</span>
+                <span className="tabular-nums">{amount}</span>
+              </li>
             ))}
+          </ul>
+          <div className="mt-4 flex justify-between border-t-2 border-[#1f1b16] pt-3 text-[15px] font-semibold">
+            <span>Total received</span>
+            <span className="tabular-nums">₹14,000</span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border p-3">
-              <p className="text-xs text-muted">Overdue</p>
-              <p className="font-semibold text-danger tabular-nums">₹3,83,750</p>
-              <p className="text-[11px] text-muted">23 students</p>
-            </div>
-            <div className="rounded-xl border border-border p-3">
-              <div className="flex items-center justify-between">
-                <p className="text-xs text-muted">Class 5 - A</p>
-                <span className="rounded-full bg-success-soft px-1.5 text-[10px] font-medium text-success">Done</span>
-              </div>
-              <p className="font-semibold tabular-nums">28 / 30 present</p>
-              <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-surface-muted">
-                <span className="bg-success" style={{ width: "86%" }} />
-                <span className="bg-warning" style={{ width: "4%" }} />
-                <span className="bg-danger" style={{ width: "6%" }} />
-              </div>
+          <p className="mt-1 text-xs text-[#5e554a]">Rupees Fourteen Thousand Only · Paid by UPI</p>
+          <div className="mt-4 flex items-end justify-end gap-6">
+            <Stamp id="stamp-hero" date="12 NOV 2026" className="-my-3 size-[112px] -rotate-[14deg] opacity-85" />
+            <div className="w-28">
+              <Signature />
+              <p className="border-t border-[#1f1b16]/40 pt-1 text-[11px] text-[#7b7266]">Accountant</p>
             </div>
           </div>
         </div>
-      </Frame>
-      {/* WhatsApp receipt bubble: tucked under the frame's bottom edge, never over its content */}
-      <div className="relative z-10 -mt-3 ml-auto mr-2 w-64 rounded-2xl border border-border bg-surface p-3 shadow-xl sm:-mr-6">
-        <div className="flex items-center gap-2 text-xs font-medium">
+      </div>
+
+      <div className="relative z-10 mt-4 w-full max-w-[296px] rounded-2xl border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(31_27_22/0.12)] sm:-mt-12 lg:-ml-2">
+        <div className="flex items-center gap-2 px-1 text-xs">
           <span className="grid size-6 place-items-center rounded-full bg-[#128c4a] text-white">
-            <Icon d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1L4 20z" className="size-3.5" />
+            <Icon d={WHATSAPP} strokeWidth={1.75} className="size-3.5" />
           </span>
-          WhatsApp · just now
+          <span className="font-medium">Navya&apos;s parents</span>
+          <span className="ml-auto font-mono text-[11px] text-faint">10:42</span>
         </div>
-        <div className="mt-2 rounded-xl bg-wa-bubble p-2.5 text-[12px] leading-relaxed">
-          We have received <strong>₹14,000</strong> towards the fees of <strong>Navya</strong>. Receipt <strong>R00041</strong>. Thank you!
-          <span className="mt-1 block text-right text-[10px] text-success">✓✓ Read</span>
+        <div className="mt-2 rounded-xl rounded-tl-[4px] bg-wa-bubble px-3 py-2.5 text-[13px] leading-5">
+          We have received <strong className="font-semibold">₹14,000</strong> towards the fees of <strong className="font-semibold">Navya</strong>. Receipt{" "}
+          <strong className="font-semibold">R00041</strong>. Thank you.
+          <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-success">
+            Read
+            <Ticks />
+          </span>
         </div>
       </div>
     </div>
@@ -260,28 +318,29 @@ function HeroMockup() {
 function FeesVisual() {
   return (
     <Frame>
-      <div className="p-5" aria-hidden>
-        <div className="mx-auto max-w-sm rounded-lg border border-zinc-200 bg-white p-4 text-[12px] text-zinc-900">
-          <div className="flex items-start justify-between border-b-2 border-zinc-900 pb-2">
+      <div className="p-6" aria-hidden>
+        <div className="relative mx-auto max-w-sm rounded-lg border border-[#1f1b16]/10 bg-[#fffdf8] p-4 text-[12px] text-[#1f1b16]">
+          <div className="flex items-start justify-between border-b-2 border-[#1f1b16] pb-2">
             <div>
-              <p className="font-bold">Sunrise Public School</p>
-              <p className="text-[10px] uppercase tracking-widest text-zinc-500">Fee receipt</p>
+              <p className="font-semibold">Sunrise Public School</p>
+              <p className="text-[11px] text-[#7b7266]">Fee receipt</p>
             </div>
-            <p className="font-mono font-semibold">R00041</p>
+            <p className="font-mono font-medium">R00038</p>
           </div>
           <div className="flex justify-between py-2">
             <span>Q2 (Jul–Sep) · Tuition</span>
             <span className="tabular-nums">₹9,000</span>
           </div>
-          <div className="flex justify-between border-t-2 border-zinc-900 pt-2 font-bold">
+          <div className="flex justify-between border-t-2 border-[#1f1b16] pt-2 font-semibold">
             <span>Total received</span>
             <span className="tabular-nums">₹9,000</span>
           </div>
-          <p className="mt-1.5 italic text-zinc-600">Rupees Nine Thousand Only</p>
+          <p className="mt-1.5 pb-12 text-[#5e554a]">Rupees Nine Thousand Only</p>
+          <Stamp id="stamp-fees" date="08 JUL 2026" className="absolute -bottom-3 right-6 size-[88px] rotate-[10deg] opacity-80" />
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+        <div className="mt-6 grid grid-cols-3 gap-2 text-center text-xs">
           {["Cash", "UPI", "Cheque"].map((m, i) => (
-            <span key={m} className={cx("rounded-lg border py-2 font-medium", i === 1 ? "border-accent bg-accent-soft text-accent" : "border-border")}>
+            <span key={m} className={cx("rounded-lg border py-2 font-medium", i === 1 ? "border-accent bg-accent-soft text-accent" : "border-border text-muted")}>
               {m}
             </span>
           ))}
@@ -299,17 +358,17 @@ function AttendanceVisual() {
     ["4", "Ananya Iyer", 2],
   ];
   const opts = ["Present", "Absent", "Late"];
-  const on = ["bg-success text-background border-success", "bg-danger text-background border-danger", "bg-warning text-background border-warning"];
+  const on = ["border-success/40 bg-success-soft text-success", "border-danger/40 bg-danger-soft text-danger", "border-warning/40 bg-warning-soft text-warning"];
   return (
     <Frame>
       <ul className="divide-y divide-border" aria-hidden>
         {rows.map(([roll, name, sel]) => (
-          <li key={roll} className="flex flex-wrap items-center gap-3 px-4 py-3">
-            <span className="w-4 text-right font-mono text-xs text-muted">{roll}</span>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium">{name}</span>
+          <li key={roll} className="flex h-14 items-center gap-3 px-4">
+            <span className="w-4 text-right font-mono text-xs text-faint">{roll}</span>
+            <span className="min-w-0 flex-1 truncate text-sm">{name}</span>
             <span className="flex gap-1.5">
               {opts.map((o, i) => (
-                <span key={o} className={cx("rounded-md border px-2 py-1 text-[11px] font-medium", i === sel ? on[i] : "border-border text-muted")}>
+                <span key={o} className={cx("rounded-md border px-2 py-1 text-[11px] font-medium", i === sel ? on[i] : "border-border text-faint")}>
                   {o}
                 </span>
               ))}
@@ -317,7 +376,7 @@ function AttendanceVisual() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-between border-t border-border bg-surface-muted/50 px-4 py-3 text-xs">
+      <div className="flex h-12 items-center justify-between border-t border-border bg-surface-muted/50 px-4 text-xs">
         <span className="text-muted">All students marked · 90% present</span>
         <span className="rounded-md bg-accent px-2.5 py-1 font-medium text-accent-foreground">Save attendance</span>
       </div>
@@ -326,19 +385,32 @@ function AttendanceVisual() {
 }
 
 function WhatsAppVisual() {
+  const messages = [
+    <>
+      Dear Ravi Rao, <strong className="font-semibold">Asha</strong> was marked <strong className="font-semibold">absent</strong> today. Remark: Fever.
+    </>,
+    <>
+      Attendance report of <strong className="font-semibold">Asha</strong> for <strong className="font-semibold">October</strong>: Present 20 · Absent 2 ·{" "}
+      <strong className="font-semibold">90.9%</strong>
+    </>,
+    <>
+      Gentle reminder: fees of <strong className="font-semibold">₹9,000</strong> are pending, overdue since 10 Oct.
+    </>,
+  ];
   return (
     <Frame>
-      <div className="space-y-3 p-5 text-[13px] leading-relaxed" aria-hidden>
-        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-wa-bubble p-3">
-          Dear Ravi Rao, <strong>Asha</strong> was marked <strong>absent</strong> today. Remark: Fever.
-        </div>
-        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-wa-bubble p-3">
-          📋 Attendance report of <strong>Asha</strong> for <strong>October</strong>: ✅ Present 20 · ❌ Absent 2 · <strong>90.9%</strong>
-        </div>
-        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-wa-bubble p-3">
-          Gentle reminder: fees of <strong>₹9,000</strong> are pending. ⚠️ Overdue since 10 Oct.
-          <span className="mt-1 block text-right text-[10px] text-success">✓✓ Delivered</span>
-        </div>
+      <div className="space-y-3 p-6 text-[13px] leading-5" aria-hidden>
+        {messages.map((m, i) => (
+          <div key={i} className="max-w-[85%] rounded-xl rounded-tl-[4px] bg-wa-bubble px-3 py-2.5">
+            {m}
+            {i === messages.length - 1 && (
+              <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-success">
+                Delivered
+                <Ticks />
+              </span>
+            )}
+          </div>
+        ))}
       </div>
     </Frame>
   );
@@ -353,45 +425,45 @@ function ResultsVisual() {
   ];
   return (
     <Frame>
-      <div className="p-5" aria-hidden>
-        <div className="mx-auto max-w-sm rounded-lg border border-zinc-200 bg-white p-4 text-[12px] text-zinc-900">
-          <div className="flex items-start justify-between border-b-2 border-indigo-900 pb-2">
+      <div className="p-6" aria-hidden>
+        <div className="mx-auto max-w-sm rounded-lg border border-[#1f1b16]/10 bg-[#fffdf8] p-4 text-[12px] text-[#1f1b16]">
+          <div className="flex items-start justify-between border-b-2 border-[#1e2a5e] pb-2">
             <div>
-              <p className="font-bold">Sunrise Public School</p>
-              <p className="text-[10px] font-medium uppercase tracking-widest text-indigo-800">Report card</p>
+              <p className="font-semibold">Sunrise Public School</p>
+              <p className="text-[11px] text-[#1e2a5e]">Report card</p>
             </div>
             <div className="text-right">
-              <p className="font-semibold">Half-yearly</p>
-              <p className="text-[10px] text-zinc-500">Aarav Sharma · 5-A</p>
+              <p className="font-medium">Half-yearly</p>
+              <p className="text-[11px] text-[#7b7266]">Aarav Sharma · 5-A</p>
             </div>
           </div>
           <table className="mt-2 w-full">
             <tbody>
               {rows.map(([subject, marks, grade]) => (
-                <tr key={subject} className="border-b border-zinc-100">
+                <tr key={subject} className="border-b border-[#1f1b16]/[0.07]">
                   <td className="py-1">{subject}</td>
                   <td className="py-1 text-right tabular-nums">{marks}/100</td>
-                  <td className="py-1 text-right font-semibold">{grade}</td>
+                  <td className="w-10 py-1 text-right font-medium">{grade}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             {[
-              ["Percentage", "84.3%", ""],
-              ["Rank", "4 / 38", ""],
-              ["Result", "Pass", "border-emerald-300 bg-emerald-50 text-emerald-700"],
+              ["Percentage", "84.3%", "border-[#1f1b16]/10"],
+              ["Rank", "4 / 38", "border-[#1f1b16]/10"],
+              ["Result", "Pass", "border-emerald-300 bg-emerald-50 text-emerald-800"],
             ].map(([k, v, tone]) => (
-              <div key={k} className={cx("rounded border border-zinc-200 p-1.5", tone)}>
-                <p className="text-[9px] uppercase tracking-wide text-zinc-500">{k}</p>
-                <p className="text-sm font-bold">{v}</p>
+              <div key={k} className={cx("rounded border p-1.5", tone)}>
+                <p className="text-[11px] text-[#7b7266]">{k}</p>
+                <p className="text-sm font-semibold tabular-nums">{v}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="mt-4 flex items-center justify-center gap-2 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
           {["Download PDF", "Share on WhatsApp", "Print"].map((m, i) => (
-            <span key={m} className={cx("rounded-lg border px-3 py-1.5 font-medium", i === 1 ? "border-[#128c4a] bg-[#128c4a] text-white" : "border-border")}>
+            <span key={m} className={cx("rounded-lg border px-3 py-1.5 font-medium", i === 1 ? "border-[#128c4a] bg-[#128c4a] text-white" : "border-border text-muted")}>
               {m}
             </span>
           ))}
@@ -402,32 +474,16 @@ function ResultsVisual() {
 }
 
 // ---------------------------------------------------------------------------
-// Features: a bento grid of tiles, each with a small preview of the real thing
+// Features: tiles of different sizes, each with a small preview of the real thing
 // ---------------------------------------------------------------------------
 
-function Tile({ title, body, icon, className, children, tone = "accent" }: { title: string; body: string; icon: string; className?: string; children?: ReactNode; tone?: "accent" | "green" }) {
+function Tile({ title, body, className, children }: { title: string; body: string; className?: string; children?: ReactNode }) {
   return (
-    <div
-      className={cx(
-        "ai-reveal group relative flex flex-col overflow-hidden rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.035] p-7 transition-colors duration-500 hover:border-foreground/[0.16] hover:bg-foreground/[0.05]",
-        className
-      )}
-    >
-      {/* Soft glow in the corner, brighter on hover */}
-      <div
-        aria-hidden
-        className={cx(
-          "pointer-events-none absolute -right-16 -top-16 size-48 rounded-full opacity-60 blur-3xl transition-opacity group-hover:opacity-100",
-          tone === "green" ? "bg-[color-mix(in_oklab,var(--brand-green)_18%,transparent)]" : "bg-[color-mix(in_oklab,var(--accent)_14%,transparent)]"
-        )}
-      />
-      <span className={cx("relative grid size-11 place-items-center rounded-xl", tone === "green" ? "bg-success-soft text-success" : "bg-accent-soft text-accent")}>
-        <Icon d={icon} className="size-5" />
-      </span>
-      <h3 className="relative mt-5 text-xl font-semibold tracking-[-0.02em]">{title}</h3>
-      <p className="relative mt-2 text-[15px] leading-6 text-pretty text-muted">{body}</p>
+    <div className={cx("flex flex-col rounded-2xl border border-border bg-surface p-6", className)}>
+      <h3 className="text-lg leading-6 font-medium">{title}</h3>
+      <p className="mt-2 text-[15px] leading-6 text-pretty text-muted">{body}</p>
       {children && (
-        <div aria-hidden className="relative mt-5 flex-1">
+        <div aria-hidden className="mt-6 flex-1">
           {children}
         </div>
       )}
@@ -435,139 +491,130 @@ function Tile({ title, body, icon, className, children, tone = "accent" }: { tit
   );
 }
 
-function FeatureBento() {
+const TAG = "rounded-md border border-border px-2 py-0.5 text-xs text-muted";
+
+function FeatureGrid() {
+  const marks: [string, "P" | "A" | "L"][] = [
+    ["Aarav Sharma", "P"],
+    ["Zara Khan", "A"],
+    ["Vihaan Patel", "P"],
+    ["Ananya Iyer", "L"],
+    ["Kabir Singh", "P"],
+    ["Myra Das", "P"],
+  ];
+  const mark = { P: "bg-success-soft text-success", A: "bg-danger-soft text-danger", L: "bg-warning-soft text-warning" };
   return (
-    <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto]">
-      {/* Fees: the big one */}
-      <Tile
-        className="sm:col-span-2"
-        title="Fees without the chasing"
-        body="Fee plans with installments, one-tap concessions, advance and part payments, and a live list of who owes what."
-        icon="M7 4h10M7 8h10M7 4c4 0 6 2 6 4s-2 4-6 4l7 8"
-      >
+    <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Tile className="sm:col-span-2" title="Fees without the chasing" body="Fee plans with installments, one-tap concessions, advance and part payments, and a live list of who owes what.">
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            ["Collected this month", "₹4,69,250", "text-success"],
+            ["Collected this month", "₹4,69,250", ""],
             ["Overdue", "₹83,750", "text-danger"],
-            ["Concessions given", "₹41,200", "text-accent"],
+            ["Concessions given", "₹41,200", ""],
           ].map(([k, v, tone]) => (
-            <div key={k} className="rounded-2xl border border-border bg-background/60 p-3">
-              <p className="text-[11px] text-muted">{k}</p>
-              <p className={cx("text-xl font-semibold tabular-nums tracking-tight", tone)}>{v}</p>
+            <div key={k} className="rounded-[10px] border border-border bg-background p-3">
+              <p className="text-xs text-muted">{k}</p>
+              <p className={cx("mt-1 text-xl font-medium tabular-nums", tone)}>{v}</p>
             </div>
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {["Sibling 10%", "Staff child 50%", "RTE · free", "Scholarship 25%"].map((c) => (
-            <span key={c} className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[11px] font-medium">
+            <span key={c} className={TAG}>
               {c}
             </span>
           ))}
         </div>
       </Tile>
 
-      {/* Attendance: tall */}
-      <Tile className="lg:row-span-2" title="Attendance in a minute" body="Mark everyone present, fix the few who aren't, save. Works without internet." icon={ICONS.calendarCheck} tone="green">
-        <ul className="space-y-1.5">
-          {[
-            ["Aarav Sharma", "P"],
-            ["Zara Khan", "A"],
-            ["Vihaan Patel", "P"],
-            ["Ananya Iyer", "L"],
-            ["Kabir Singh", "P"],
-            ["Myra Das", "P"],
-          ].map(([name, st]) => (
-            <li key={name} className="flex items-center justify-between rounded-xl border border-border bg-background/60 px-3 py-2 text-sm">
+      <Tile className="lg:row-span-2" title="Attendance in a minute" body="Mark everyone present, fix the few who aren't, save. Works without internet.">
+        <ul className="divide-y divide-border rounded-[10px] border border-border bg-background">
+          {marks.map(([name, st]) => (
+            <li key={name} className="flex h-10 items-center justify-between px-3 text-sm">
               <span className="truncate">{name}</span>
-              <span
-                className={cx(
-                  "grid size-6 place-items-center rounded-md text-[11px] font-bold text-foreground",
-                  st === "P" ? "bg-success" : st === "A" ? "bg-danger" : "bg-warning"
-                )}
-              >
-                {st}
-              </span>
+              <span className={cx("grid size-6 place-items-center rounded font-mono text-[11px] font-medium", mark[st])}>{st}</span>
             </li>
           ))}
         </ul>
         <div className="mt-3 flex items-center justify-between text-xs">
-          <span className="text-muted">28 / 30 present</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 font-medium text-success">
+          <span className="text-muted tabular-nums">28 / 30 present</span>
+          <span className="inline-flex items-center gap-1.5 text-success">
             <span className="size-1.5 rounded-full bg-success" />
             Saved offline
           </span>
         </div>
       </Tile>
 
-      {/* Tests */}
-      <Tile title="Tests & report cards" body="Type marks or upload the class's Excel template. Grades, ranks and report cards are made for you." icon="M9 4h6M8 4H6v16h12V4h-2M9 10h6M9 14h6M9 18h3">
-        <div className="flex flex-wrap items-center gap-2">
+      <Tile title="Tests & report cards" body="Type marks or upload the class's Excel template. Grades, ranks and report cards are made for you.">
+        <ul className="divide-y divide-border rounded-[10px] border border-border bg-background text-sm">
           {[
             ["Maths", "A1"],
             ["English", "A2"],
             ["Science", "B1"],
           ].map(([sub, g]) => (
-            <span key={sub} className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2.5 py-1.5 text-xs">
+            <li key={sub} className="flex h-9 items-center justify-between px-3">
               {sub}
-              <span className="rounded-md bg-accent-soft px-1.5 font-bold text-accent">{g}</span>
-            </span>
+              <span className="font-mono text-xs text-muted">{g}</span>
+            </li>
           ))}
-          <span className="rounded-xl bg-accent px-2.5 py-1.5 text-xs font-semibold text-accent-foreground">Rank 4 / 38</span>
+        </ul>
+        <p className="mt-3 text-xs text-muted">
+          Class rank <span className="font-medium text-accent tabular-nums">4 of 38</span>
+        </p>
+      </Tile>
+
+      <Tile title="Parents on WhatsApp" body="Receipts, reminders, absence alerts and results, from your phone or the school's number.">
+        <div className="rounded-xl rounded-tl-[4px] bg-wa-bubble px-3 py-2.5 text-[13px] leading-5">
+          Received <strong className="font-semibold">₹9,000</strong> for <strong className="font-semibold">Navya</strong>. Receipt <strong className="font-semibold">R00041</strong>. Thank you.
+          <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-success">
+            Read
+            <Ticks />
+          </span>
         </div>
       </Tile>
 
-      {/* WhatsApp */}
-      <Tile title="Parents on WhatsApp" body="Receipts, reminders, absence alerts and results, from your phone or the school's number." icon="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1L4 20z" tone="green">
-        <div className="rounded-2xl rounded-tl-sm bg-wa-bubble p-3 text-[12px] leading-relaxed">
-          Received <strong>₹9,000</strong> for <strong>Navya</strong>. Receipt <strong>R00041</strong>. Thank you!
-          <span className="mt-1 block text-right text-[10px] text-success">✓✓ Read</span>
-        </div>
-      </Tile>
-
-      {/* Leaderboard */}
-      <Tile title="Performance leaderboards" body="Top students of every class by marks and attendance, shared with parents in a tap." icon="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3">
+      <Tile title="Performance leaderboards" body="Top students of every class by marks and attendance, shared with parents in a tap.">
         <div className="flex items-end justify-center gap-2">
           {[
-            ["Myra", "2", "h-14", "bg-zinc-300 text-zinc-800"],
-            ["Aarav", "1", "h-20", "bg-amber-400 text-amber-950"],
-            ["Zara", "3", "h-10", "bg-orange-300 text-orange-950"],
+            ["Myra", "2", "h-14", "bg-foreground/10 text-foreground"],
+            ["Aarav", "1", "h-20", "bg-accent text-accent-foreground"],
+            ["Zara", "3", "h-10", "bg-foreground/[0.06] text-foreground"],
           ].map(([name, place, h, tone]) => (
             <div key={name} className="flex w-16 flex-col items-center gap-1">
-              <span className="text-xs font-medium">{name}</span>
-              <span className={cx("grid w-full place-items-start justify-center rounded-t-xl pt-1.5 text-sm font-bold", h, tone)}>{place}</span>
+              <span className="text-xs text-muted">{name}</span>
+              <span className={cx("grid w-full justify-center rounded-t-md pt-1.5 font-mono text-sm font-medium", h, tone)}>{place}</span>
             </div>
           ))}
         </div>
       </Tile>
 
-      {/* Branding */}
-      <Tile className="sm:col-span-2" title="Your logo on everything" body="Receipts and report cards with your logo, colours, signatures and numbering. Download as PDF, share as an image, or print two copies." icon="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="w-full max-w-xs rounded-xl border border-zinc-200 bg-white p-3 text-[11px] text-zinc-900 shadow-sm">
-            <div className="flex items-center justify-between border-b-2 border-rose-900 pb-1.5">
+      <Tile className="sm:col-span-2" title="Your logo on everything" body="Receipts and report cards with your logo, colours, signatures and numbering. Download as PDF, share as an image, or print two copies.">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="w-full max-w-xs rounded-[10px] border border-[#1f1b16]/10 bg-[#fffdf8] p-3 text-[11px] text-[#1f1b16]">
+            <div className="flex items-center justify-between border-b-2 border-[#7a1f2b] pb-1.5">
               <span className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded bg-rose-900 text-[10px] font-bold text-white">SP</span>
-                <span className="font-bold">Sunrise Public School</span>
+                <span className="grid size-6 place-items-center rounded bg-[#7a1f2b] font-display text-[11px] text-white">SP</span>
+                <span className="font-semibold">Sunrise Public School</span>
               </span>
-              <span className="font-mono font-bold">SPS-00042</span>
+              <span className="font-mono font-medium">SPS-00042</span>
             </div>
-            <div className="mt-2 flex justify-between rounded-md border border-rose-200 bg-rose-50 px-2 py-1.5">
-              <span className="text-zinc-500">Amount received</span>
-              <span className="font-bold">₹15,000</span>
+            <div className="mt-2 flex justify-between rounded-md border border-[#7a1f2b]/20 bg-[#7a1f2b]/[0.05] px-2 py-1.5">
+              <span className="text-[#7b7266]">Amount received</span>
+              <span className="font-semibold tabular-nums">₹15,000</span>
             </div>
             <div className="mt-3 flex justify-end">
-              <span className="border-t border-zinc-400 pt-0.5 text-[9px] text-zinc-500">Principal</span>
+              <span className="border-t border-[#1f1b16]/40 pt-0.5 text-[11px] text-[#7b7266]">Principal</span>
             </div>
           </div>
-          <div className="space-y-2">
-            <div className="flex gap-1.5">
-              {["bg-indigo-700", "bg-emerald-700", "bg-teal-700", "bg-rose-900 ring-2 ring-offset-2 ring-rose-900 ring-offset-surface", "bg-orange-600", "bg-zinc-900"].map((c) => (
-                <span key={c} className={cx("size-6 rounded-full ring-1 ring-border", c)} />
+          <div className="space-y-3">
+            <div className="flex gap-2">
+              {["bg-indigo-700", "bg-emerald-700", "bg-teal-700", "bg-[#7a1f2b] ring-2 ring-offset-2 ring-[#7a1f2b] ring-offset-surface", "bg-orange-600", "bg-zinc-900"].map((c) => (
+                <span key={c} className={cx("size-6 rounded-full", c)} />
               ))}
             </div>
-            <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
+            <div className="flex flex-wrap gap-1.5">
               {["PDF", "Image", "2 copies"].map((x) => (
-                <span key={x} className="rounded-full border border-border bg-background/60 px-2.5 py-1">
+                <span key={x} className={TAG}>
                   {x}
                 </span>
               ))}
@@ -576,28 +623,24 @@ function FeatureBento() {
         </div>
       </Tile>
 
-      {/* App */}
-      <Tile title="Works like an app" body="Install it from the browser, open it full screen, sign in with a one-time code." icon="M7 3h10v18H7zM11 18h2" tone="green">
-        <div className="mx-auto w-36 rounded-[1.4rem] border-4 border-foreground/80 bg-background p-2 shadow-lg">
+      <Tile title="Works like an app" body="Install it from the browser, open it full screen, sign in with a one-time code.">
+        <div className="mx-auto w-36 rounded-[22px] border-4 border-foreground/80 bg-background p-2">
           <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-foreground/20" />
-          <p className="text-center text-[10px] text-muted">Your code</p>
-          <p className="text-center font-mono text-lg font-bold tracking-[0.2em]">482 913</p>
-          <div className="mt-2 rounded-lg bg-accent py-1 text-center text-[10px] font-semibold text-accent-foreground">Sign in</div>
+          <p className="text-center text-[11px] text-muted">Your code</p>
+          <p className="text-center font-mono text-lg font-medium tracking-[0.15em] tabular-nums">482 913</p>
+          <div className="mt-2 rounded-lg bg-accent py-1 text-center text-[11px] font-medium text-accent-foreground">Sign in</div>
         </div>
       </Tile>
 
-      {/* Everything else */}
-      <div className="ai-reveal rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.02] p-7 sm:col-span-2">
-        <p className="text-sm font-semibold">Also included</p>
-        <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+      <div className="rounded-2xl border border-border bg-surface p-6 sm:col-span-2">
+        <h3 className="text-lg leading-6 font-medium">Also included</h3>
+        <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {ALSO_INCLUDED.map((f) => (
             <li key={f.title} className="flex gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-foreground/[0.06] text-accent">
-                <Icon d={f.icon} className="size-4" />
-              </span>
+              <Icon d={f.icon} strokeWidth={1.5} className="mt-0.5 size-[18px] text-faint" />
               <span className="min-w-0">
                 <span className="block text-sm font-medium">{f.title}</span>
-                <span className="block text-xs leading-5 text-muted">{f.body}</span>
+                <span className="mt-0.5 block text-sm leading-5 text-muted">{f.body}</span>
               </span>
             </li>
           ))}
@@ -609,15 +652,13 @@ function FeatureBento() {
 
 function Spotlight({ eyebrow, title, body, points, visual, flip }: { eyebrow: string; title: string; body: string; points: string[]; visual: ReactNode; flip?: boolean }) {
   return (
-    <div className="ai-reveal grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div className={cx(flip && "lg:order-2")}>
         <SectionTitle eyebrow={eyebrow} title={title} body={body} />
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-8 space-y-3 text-[15px] leading-6">
           {points.map((p) => (
             <li key={p} className="flex gap-3">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                <Check className="size-3" />
-              </span>
+              <Check className="text-faint" />
               <span className="text-pretty">{p}</span>
             </li>
           ))}
@@ -639,82 +680,60 @@ export default function Home() {
       <SiteNav />
       <main className="flex-1 overflow-x-clip">
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[560px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[120px]" style={{ background: GLOW }} />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.25] [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)]"
-          />
-          <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-20 text-center sm:px-6 sm:pt-28">
-            <a href="#ai" className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.04] px-3.5 py-1.5 text-xs font-medium text-foreground/70 backdrop-blur transition-colors hover:border-foreground/20 hover:text-foreground">
-              <span className="rounded-full bg-[#128c4a] px-1.5 py-px text-[10px] font-semibold text-white">NEW</span>
-              Meet Zia, your AI assistant: ask, write and present →
-            </a>
-            <h1 className="mx-auto mt-8 max-w-4xl text-5xl font-semibold tracking-[-0.05em] text-balance sm:text-7xl sm:leading-[1.02] lg:text-[5.5rem]">
-              Fees, attendance and parents. <span className={GRADIENT_TEXT}>All in one place.</span>
-            </h1>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-pretty text-muted sm:text-xl">
-              Zaref Campus helps schools, tuition centres and coaching institutes collect fees on time, take attendance in a minute, publish results and keep every
-              parent in the loop, from any phone or computer.
-            </p>
-            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/register" className={CTA}>
-                Start your {TRIAL_DAYS}-day free trial
-                <Icon d="M5 12h14M13 6l6 6-6 6" />
-              </Link>
-              <a href="#features" className={CTA_GHOST}>
-                See what&apos;s inside
-              </a>
-            </div>
-            <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
-              {[`${TRIAL_DAYS} days free`, "No credit card", "Set up in minutes"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Check className="text-brand-green" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="ai-reveal relative mx-auto mt-20 max-w-2xl px-2 text-left sm:px-6">
-              <div aria-hidden className="absolute -inset-8 opacity-40 blur-3xl motion-safe:animate-spin-slow" style={{ background: GLOW, borderRadius: "40%" }} />
-              <div className="relative">
-                <HeroMockup />
+        <section>
+          <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:min-h-[min(calc(100dvh-128px),720px)] lg:grid-cols-2 lg:gap-12 lg:py-12">
+            <div>
+              <h1 className="landing-rise font-display text-[40px] leading-[1.06] tracking-[-0.015em] text-balance sm:text-[56px] lg:text-[64px] lg:leading-[1.04] lg:tracking-[-0.02em]">
+                Fees collected, registers marked, parents told
+              </h1>
+              <p className="landing-rise mt-6 max-w-[34rem] text-lg leading-[30px] text-pretty text-muted" style={{ animationDelay: "60ms" }}>
+                Zaref Campus runs the daily office work of schools, tuition centres and coaching institutes: fee receipts, attendance, report cards and WhatsApp messages to
+                parents, from any phone or computer. Free for {TRIAL_DAYS} days, no credit card needed.
+              </p>
+              <div className="landing-rise mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "120ms" }}>
+                <Link href="/register" className={CTA}>
+                  Start your {TRIAL_DAYS}-day free trial
+                  <Icon d={ARROW} strokeWidth={1.75} />
+                </Link>
+                <a href="#features" className={CTA_GHOST}>
+                  See what&apos;s inside
+                </a>
               </div>
+            </div>
+            <div className="landing-rise" style={{ animationDelay: "180ms" }}>
+              <HeroReceipt />
             </div>
           </div>
         </section>
 
         {/* Built for */}
-        <section className="border-y border-foreground/[0.06]">
-          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-6 sm:flex-row sm:justify-between sm:px-6">
-            <p className="text-sm font-medium text-muted">Made for</p>
-            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
+        <section className="border-y border-border">
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:gap-10 sm:px-6">
+            <p className="text-sm text-faint">Made for</p>
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-medium text-foreground/80">
               {AUDIENCES.map((a) => (
-                <li key={a} className="text-base font-semibold tracking-tight text-foreground/80">
-                  {a}
-                </li>
+                <li key={a}>{a}</li>
               ))}
             </ul>
-            <p className="hidden text-sm font-semibold tracking-[0.25em] text-muted md:block">MANAGE · TRACK · GROW</p>
           </div>
         </section>
 
         {/* Features */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-28 sm:px-6 sm:py-36">
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
           <SectionTitle
-            center
-            eyebrow="Everything you need"
+            eyebrow="Features"
             title="One app for the work that fills your day"
             body="No more registers, receipt books and WhatsApp groups to keep in sync. Your staff learn it in an afternoon."
           />
-          <FeatureBento />
+          <FeatureGrid />
         </section>
 
         {/* Zia */}
         <AiShowcase />
 
         {/* Spotlights */}
-        <section className="border-t border-foreground/[0.06]">
-          <div className="mx-auto max-w-6xl space-y-36 px-4 py-28 sm:px-6 sm:py-36">
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-6xl space-y-32 px-4 py-24 sm:px-6 sm:py-32">
             <Spotlight
               eyebrow="Fees"
               title="Collect fees on time, without the paperwork"
@@ -770,73 +789,70 @@ export default function Home() {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-28 sm:px-6 sm:py-36">
-          <SectionTitle center eyebrow="How it works" title="Up and running today" />
-          <ol className="mt-14 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="ai-reveal relative rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.035] p-7">
-                <span className="grid size-11 place-items-center rounded-full text-base font-semibold text-[#050609]" style={{ background: GLOW }}>
-                  {i + 1}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-6 text-muted">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+        <section id="how-it-works" className="border-t border-border">
+          <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
+            <SectionTitle eyebrow="How it works" title="Up and running today" />
+            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="border-t border-foreground/20 pt-6">
+                  <span className="font-display text-[32px] leading-none text-faint tabular-nums">{i + 1}</span>
+                  <h3 className="mt-6 text-lg leading-6 font-medium">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-6 text-pretty text-muted">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* Pricing */}
-        <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-28 sm:px-6 sm:pb-36">
-          <SectionTitle center eyebrow="Pricing" title="Simple plans. Pay yearly and save." body="Start free, then choose the plan that fits your school. Pay online with UPI, card or netbanking." />
+        <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24 sm:px-6 sm:pb-32">
+          <SectionTitle center eyebrow="Pricing" title="Simple plans, less when you pay yearly" body="Start free, then choose the plan that fits your school. Pay online with UPI, card or netbanking." />
           <div className="mt-12">
             <PricingSection trialDays={TRIAL_DAYS} />
           </div>
           <p className="mt-4 text-center">
-            <Link href="/pricing" className="text-sm font-medium text-accent hover:underline">
-              Compare plans in detail →
+            <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline">
+              Compare plans in detail
+              <Icon d={ARROW} strokeWidth={1.75} className="size-3.5" />
             </Link>
           </p>
         </section>
 
         {/* Free trial */}
-        <section id="trial" className="scroll-mt-20 px-4 pb-28 sm:px-6 sm:pb-36">
-          <div className="ai-reveal relative mx-auto max-w-5xl overflow-hidden rounded-[36px] border border-foreground/10 bg-foreground/[0.035] px-6 py-16 text-foreground sm:px-14">
-            <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full opacity-30 blur-3xl" style={{ background: GLOW }} />
-            <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-[#0a5fe6]/40 blur-3xl" />
-            <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-green">Free trial</p>
-                <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl">Try Zaref Campus free for {TRIAL_DAYS} days</h2>
-                <p className="mt-4 max-w-md text-foreground/70">Set up your institute, import your students and collect your first fee before the week is out. No credit card needed.</p>
-                <Link href="/register" className={cx(CTA, "mt-9")}>
-                  Start your free trial
-                  <Icon d="M5 12h14M13 6l6 6-6 6" />
-                </Link>
-              </div>
-              <ul className="space-y-3 rounded-[24px] border border-foreground/10 bg-background/40 p-6 backdrop-blur">
-                {INCLUDED.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#3ddc97] text-[#141b3a]">
-                      <Check className="size-3" />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+        <section id="trial" className="scroll-mt-20 px-4 pb-24 sm:px-6 sm:pb-32">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 rounded-[20px] border border-border bg-surface px-6 py-12 sm:px-12 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <Eyebrow>Free trial</Eyebrow>
+              <h2 className={cx(H2, "mt-3")}>Try Zaref Campus free for {TRIAL_DAYS} days</h2>
+              <p className="mt-4 max-w-md text-[15px] leading-6 text-muted">
+                Set up your institute, import your students and collect your first fee before the week is out. No credit card needed.
+              </p>
+              <Link href="/register" className={cx(CTA, "mt-8")}>
+                Start your free trial
+                <Icon d={ARROW} strokeWidth={1.75} />
+              </Link>
             </div>
+            <ul className="space-y-3 border-border text-sm leading-5 lg:border-l lg:pl-10">
+              {INCLUDED.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <Check className="mt-0.5 text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-28 sm:px-6 sm:pb-36">
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-24 sm:px-6 sm:pb-32">
           <SectionTitle center eyebrow="FAQ" title="Questions, answered" />
-          <div className="ai-reveal mt-12 divide-y divide-foreground/[0.07] rounded-[28px] border border-foreground/[0.08] bg-foreground/[0.035]">
+          <div className="mt-12 divide-y divide-border rounded-2xl border border-border bg-surface">
             {FAQ.map((f) => (
-              <details key={f.q} className="group px-6 py-5 sm:px-7">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border text-muted transition-transform group-open:rotate-45">
-                    <Icon d={ICONS.plus} className="size-3.5" />
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border text-faint transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45">
+                    <Icon d={ICONS.plus} strokeWidth={1.75} className="size-3.5" />
                   </span>
                 </summary>
                 <p className="mt-3 text-sm leading-6 text-pretty text-muted">{f.a}</p>
@@ -846,12 +862,9 @@ export default function Home() {
         </section>
 
         {/* Closing CTA */}
-        <section className="relative overflow-hidden border-t border-foreground/[0.06]">
-          <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[900px] -translate-x-1/2 translate-y-1/2 rounded-full opacity-25 blur-[120px]" style={{ background: GLOW }} />
-          <div className="ai-reveal relative mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-28 text-center sm:px-6 sm:py-36">
-            <h2 className="max-w-3xl text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl sm:leading-[1.04]">
-              Spend less time on admin. <span className={GRADIENT_TEXT}>More on teaching.</span>
-            </h2>
+        <section className="border-t border-border">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-24 text-center sm:px-6 sm:py-32">
+            <h2 className={cx(H2, "max-w-3xl sm:text-[52px]")}>Less time on registers and receipt books, more on teaching</h2>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/register" className={CTA}>
                 Start your {TRIAL_DAYS}-day free trial
